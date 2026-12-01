@@ -253,14 +253,15 @@ pre code{background:none;border:0;padding:0;font:inherit;color:inherit}
   <div class="txt">
     <p class="kicker">Before you go</p>
     <h2>Load a route and see the whole day</h2>
-    <p>Open a GPX file of your planned hike from Files, a share sheet or another app. Stay on Track draws it on a topographic map and works out the rest:</p>
+    <p>Open a GPX file of your planned hike from Files, a share sheet or another app, and choose <b>Walk now</b> or <b>Save for later</b>. Stay on Track draws it on a topographic map and works out the rest:</p>
     <ul class="ticks">
-      <li><b>Distance, climb and an estimated time</b>, adjusted for the hills (Tobler's hiking function).</li>
+      <li><b>Distance, climb and an estimated time</b>, adjusted for the hills (Tobler's hiking function). The climb is smoothed over the terrain, so GPS jitter doesn't inflate it.</li>
       <li><b>An elevation profile</b> with the peaks marked, and the forecast temperature for every hour of the walk.</li>
-      <li><b>Every real junction</b> along the way, from OpenStreetMap, on footpaths and on streets through towns.</li>
-      <li><b>Cafés and restaurants</b> within 200&nbsp;m of the route, with how far into the hike you'll reach each one.</li>
+      <li><b>Every real junction</b> along the way, from OpenStreetMap, on footpaths and on streets through towns. They're saved with the route, so it opens instantly next time.</li>
+      <li><b>Cafés, restaurants and public toilets</b> near the route, with how far into the hike you'll reach each one. Once you're walking, that becomes the clock time you'll arrive, updated from where you are and how fast you're going.</li>
       <li><b>Shorter or longer alternatives</b> between the same start and finish, in one tap.</li>
-      <li><b>Navigate to start</b> hands the trailhead to Apple Maps, Google Maps or Waze, to drive there.</li>
+      <li><b>Navigate to start</b> hands the trailhead's exact GPS position to Apple Maps, Google Maps or Waze to drive there, or to Uber to be driven there.</li>
+      <li><b>Maps saved for offline</b>, with a progress line that tells you when it's safe to switch to airplane mode. Topographic or street map, your choice.</li>
     </ul>
   </div>
   <div><a class="dev phone" href="assets/stayontrack/route.avif" data-w="390"><img src="assets/stayontrack/route-560.avif" srcset="assets/stayontrack/route-280.avif 280w, assets/stayontrack/route-560.avif 560w" sizes="280px" width="560" height="1212" alt="The Dragon's Back in Hong Kong, loaded: 7.78 km, 468 m of climb, 2 hours 21 minutes, with the elevation and temperature profile" loading="lazy"></a></div>
@@ -281,12 +282,15 @@ pre code{background:none;border:0;padding:0;font:inherit;color:inherit}
   <p class="kicker">Everything else</p>
   <h2>The details that matter on a long walk</h2>
   <div class="cards three">
-    <div class="card"><h3>Live stats and two ETAs</h3><p>Time walked and left, distance, climb, and two finish times: one from the terrain, one from your own pace once you've walked 10 minutes.</p></div>
+    <div class="card"><h3>Live stats and two ETAs</h3><p>Time walked and left, distance, climb, and two finish times: one from the terrain, one from your own pace, based on your last 15 minutes of walking (rest stops don't count).</p></div>
     <div class="card"><h3>A map that reads well</h3><p>The route thickens on steep ground and fades beyond the next kilometre. Kilometre markers, START and STOP signs, and a faint trail of where you've been.</p></div>
     <div class="card"><h3>On the Lock Screen</h3><p>A Live Activity shows the next junction and its distance on the Lock Screen and in the Dynamic Island.</p></div>
     <div class="card"><h3>Never loses your place</h3><p>If the app is closed mid-hike, it offers to pick up exactly where you were: track, timer and all.</p></div>
     <div class="card"><h3>Stops by itself</h3><p>The hike ends when you reach the finish, or if you speed up to car pace and forget to stop it.</p></div>
-    <div class="card"><h3>Keeps your track</h3><p>Your actual walk is recorded and can be exported as GPX to share or keep. Reverse a route to walk it the other way.</p></div>
+    <div class="card"><h3>Keeps your track</h3><p>Your actual walk is recorded and can be exported as GPX to share or keep, or loaded again as a route. Reverse a route to walk it the other way.</p></div>
+    <div class="card"><h3>Saved for later</h3><p>Keep a list of hikes you'd like to do, each with its distance, climb and time, and your own notes in Markdown: how to get there, where to eat.</p></div>
+    <div class="card"><h3>Pauses for lunch</h3><p>Stand still for three minutes and it pauses itself, then picks up again when you walk on. Or tap Pause. The clock and your pace ignore the break.</p></div>
+    <div class="card"><h3>A compass that turns</h3><p>Tap once for north up, twice to turn the map with you, again to switch it off. Two fingers rotate the map by hand.</p></div>
   </div>
 </div></section>
 
