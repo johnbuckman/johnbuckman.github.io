@@ -90,7 +90,7 @@ set json [oauth2::request $client GET \
     <p>The library already runs real logins and ships the pieces Tcllib expects:</p>
     <ul class="ticks">
       <li><b>In production</b>, driving logins against Intuit (QuickBooks Online) and Basecamp.</li>
-      <li><b>36 offline tests pass</b>: SHA-256 and PKCE test vectors, JSON, JWT, authorize URLs, option checks and <code>0600</code> token files.</li>
+      <li><b>36 offline tests pass on Tcl 8.6 and Tcl 9</b>: SHA-256 and PKCE test vectors, JSON, JWT, authorize URLs, option checks and <code>0600</code> token files.</li>
       <li><b>A doctools manual</b> (<code>oauth2.man</code>) and a <code>tcltest</code> suite, ready for Tcllib as <code>modules/oauth2/</code>.</li>
       <li><b>Extra grants and helpers</b>: Client Credentials, Token Introspection and <code>jwt_decode</code>.</li>
     </ul>
@@ -164,7 +164,7 @@ set json [oauth2::request $client GET https://api.example/v1/things]</code></pre
 <ul>
 <li>In production use, driving logins against Intuit (QuickBooks Online) and Basecamp.</li>
 <li><strong>PKCE (RFC 7636)</strong> is implemented and verified against the standard test vectors.</li>
-<li>Ships with Tcllib packaging artifacts: a doctools reference manual (<code>oauth2.man</code>, renders via <code>dtplite</code>) and a <code>tcltest</code> suite (<code>oauth2.test</code>, <strong>36 offline tests pass</strong> — SHA-256/PKCE vectors, JSON parse/get, JWT, authorize-URL construction, option validation, and <code>0600</code> token persistence).</li>
+<li>Ships with Tcllib packaging artifacts: a doctools reference manual (<code>oauth2.man</code>, renders via <code>dtplite</code>) and a <code>tcltest</code> suite (<code>oauth2.test</code>, <strong>36 offline tests pass on both Tcl 8.6 and Tcl 9</strong> — SHA-256/PKCE vectors, JSON parse/get, JWT, authorize-URL construction, option validation, and <code>0600</code> token persistence).</li>
 <li>Relicensed to the <strong>Tcl/Tk license</strong> (from GPL-3), for submission of the package to Tcllib.</li>
 </ul>
 <h2 id="repository">Repository</h2>

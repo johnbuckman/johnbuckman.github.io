@@ -67,7 +67,7 @@ wish8.6 examples/run_bledemo_sim.tcl</pre></div>
     <div class="card"><h3>No code changes</h3><p>Apps written for AndroWish's <code>ble</code>, such as the Decent Espresso <code>de1app</code>, run on desktop and embedded Linux with one added <code>package require</code>.</p></div>
     <div class="card"><h3>Test without hardware</h3><p>The <code>blz_sim</code> package simulates a DE1 and a Skale: they advertise, answer writes and stream weight data in the real format.</p></div>
     <div class="card"><h3>Safe to load anywhere</h3><p>It only installs <code>ble</code> when no real one exists and <code>blz</code> is present. On Android or macOS it stays out of the way.</p></div>
-    <div class="card"><h3>Tested</h3><p>Two test suites pass (32/32 and 27/27), and the unmodified <code>bledemo</code> Bluetooth debugger runs live on Linux with real <code>blz</code>.</p></div>
+    <div class="card"><h3>Tested</h3><p>Two test suites pass on Tcl 8.6 and 9 (35/35 and 27/27), and on Linux it finds and connects to a real DE1, Decent Scale and Skale through a USB Bluetooth adapter.</p></div>
   </div>
 </div></section>
 
@@ -123,10 +123,10 @@ wish8.6 examples/run_bledemo_sim.tcl</pre></div>
 <h2 id="status">Status</h2>
 <ul>
 <li>The shim is built and verified against the real <code>blz</code> command contract.</li>
-<li><code>test/selftest_mock.tcl</code> — 32/32 pass under <code>tclsh8.6</code>: verifies write-ACK / read / discovery / CCCD synthesis, advertising-name parsing, event shapes, and ordering.</li>
-<li><code>test/test_shim_e2e.tcl</code> — 27/27 pass: the full app flow of scan → name-resolve → connect → discovery → enable/notify → write-ACK-gated writes → read → concurrent DE1 + Skale event routing → disconnect → UUID helpers.</li>
+<li><code>test/selftest_mock.tcl</code> — 35/35 pass under <code>tclsh8.6</code> and <code>tclsh9.0</code>: verifies write-ACK / read / discovery / CCCD synthesis, advertising-name parsing, event shapes, and ordering.</li>
+<li><code>test/test_shim_e2e.tcl</code> — 27/27 pass (Tcl 8.6 and 9): the full app flow of scan → name-resolve → connect → discovery → enable/notify → write-ACK-gated writes → read → concurrent DE1 + Skale event routing → disconnect → UUID helpers.</li>
 <li>The real <code>blz</code> extension has been compiled from AndroWish source and driven by the shim end-to-end: <code>ble state</code> → <code>poweredOn</code>, UUID helpers, and the BlueZ error paths work. The unmodified <code>bledemo</code> BLE-debugger GUI runs live on Linux under native <code>wish8.6</code> + real <code>blz</code> + the shim.</li>
-<li>Remaining gap: no live scan/connect against a physical peripheral yet — that step needs Bluetooth hardware (e.g. a Raspberry Pi with a DE1 / Skale) or an emulated LE peripheral.</li>
+<li>Real hardware: on arm64 Ubuntu and x86_64 Linux Mint with a USB Bluetooth adapter, Search finds a DE1, Decent Scale and Skale and the DE1 connects with no UI freeze. Real Bluetooth needs Linux (BlueZ) and a radio; only the simulator runs without hardware.</li>
 </ul>
 <p>undroidwish's downloadable prebuilt binaries do not bundle <code>blz</code>; it lives in the AndroWish source tree and must be compiled in (see below).</p>
 <h2 id="building--using">Building &amp; using</h2>
