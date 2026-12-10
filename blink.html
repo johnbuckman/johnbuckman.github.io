@@ -236,7 +236,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
     <div class="card"><h3>Tables <small>csv xlsx</small></h3><p>A grid with row numbers. Excel files show their values and one tab per sheet.</p></div>
     <div class="card"><h3>Email <small>eml</small></h3><p>The message, its pictures and its attachments. Images from the internet stay blocked until you ask for them.</p></div>
     <div class="card"><h3>GPS routes <small>gpx</small></h3><p>The route on OpenStreetMap or a topographic map, with distance, climb and time.</p></div>
-    <div class="card"><h3>3D models <small>stl 3mf step obj</small></h3><p>Turn, zoom and fit the model, with its size in millimetres. Four looks, up to a ray-traced Photo look, in nine finishes from clay to glass.</p></div>
+    <div class="card"><h3>3D models <small>stl 3mf step obj</small></h3><p>Turn, zoom and fit the model, with its size in millimetres. Four looks, up to a ray-traced Photo look, in nine finishes from clay to glass, or an OBJ's own colours.</p></div>
     <div class="card"><h3>Markdown <small>md</small></h3><p>The text and the formatted page side by side. Both update when the file is saved.</p></div>
     <div class="card"><h3>Video and audio <small>mp4 mov m4a mp3 wav flac ogg</small></h3><p>Apple's standard player controls; Space plays and pauses. Anything a minute or longer reopens where you left off.</p></div>
     <div class="card"><h3>Word <small>docx doc rtf</small></h3><p>The document on a white page, with its fonts, styles, tables and pictures.</p></div>
@@ -349,10 +349,10 @@ table.speed td.b{color:var(--ink);font-weight:650}
   <div class="txt">
     <p class="kicker">3D models</p>
     <h2>Turn a part over before you print it</h2>
-    <p>A model opens in three-quarter view, standing on a floor, Z up as in slicers and CAD. Drag to turn it, scroll or pinch to zoom, <kbd>⌘0</kbd> to go back. Its width, depth and height show in the corner. Binary and ASCII STL open, and 3MF from any slicer, including Bambu Studio and PrusaSlicer projects with several objects. STEP files are turned into triangles by a helper built from <a href="https://dev.opencascade.org">OpenCASCADE</a>, the CAD kernel FreeCAD uses, in one to three seconds for a typical part; the result is cached, so the next opening is instant. OBJ files open as shapes, without their materials. STEP from Fusion 360 and SolidWorks, and most OBJ files, use Y as up and are stood upright.</p>
+    <p>A model opens in three-quarter view, standing on a floor, Z up as in slicers and CAD. Drag to turn it, scroll or pinch to zoom, <kbd>⌘0</kbd> to go back. Its width, depth and height show in the corner. Binary and ASCII STL open, and 3MF from any slicer, including Bambu Studio and PrusaSlicer projects with several objects. STEP files are turned into triangles by a helper built from <a href="https://dev.opencascade.org">OpenCASCADE</a>, the CAD kernel FreeCAD uses, in one to three seconds for a typical part; the result is cached, so the next opening is instant. OBJ files open in their own colours: each part's colour and picture from the .mtl file beside it, the colours a 3D scanner stores on each point, and smooth shading where the file has it. STEP from Fusion 360 and SolidWorks, and most OBJ files, use Y as up and are stood upright.</p>
     <ul class="ticks">
       <li><b>Fast</b>, <b>Shaded</b> and <b>Studio</b> are drawn with SceneKit. <b>Photo</b> is ray traced on the GPU with Metal: soft shadows, light bouncing between surfaces, reflections. It sharpens over a second or two each time the model stops moving.</li>
-      <li><b>Finishes:</b> grey, clay, white plastic, rubber, metal, anodised in any colour, glass, resin, or any colour. In Photo, glass refracts and resin lets light through, like an SLA print.</li>
+      <li><b>Finishes:</b> grey, clay, white plastic, rubber, metal, anodised in any colour, glass, resin, or any colour. In Photo, glass refracts and resin lets light through, like an SLA print. An OBJ with colours also gets <b>From the file</b>.</li>
       <li><b>Lighting</b> comes from photographed places: a small studio, a loft with large windows, an overcast sky and a low sunset (Poly Haven panoramas, CC0).</li>
       <li><b>Options:</b> front, back, left, right, top and three-quarter views; flat orthographic projection; a section cut across X, Y or Z, with the cut faces in red; edge lines; a glossy floor; depth of field. Dark or light backdrop.</li>
     </ul>
@@ -361,6 +361,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
   <div>
     <a class="shot" href="assets/blink/stl_window.avif"><img src="assets/blink/stl_window-1200.avif" srcset="assets/blink/stl_window-600.avif 600w, assets/blink/stl_window-1200.avif 1200w" sizes="(max-width:900px) calc(100vw - 40px), 600px" width="1200" height="933" alt="An STL model of a spoked wheel in clay, ray traced, on a dark floor, with the finish, backdrop, options and look controls at the bottom right" loading="lazy"></a>
     <a class="shot" href="assets/blink/stl_finishes.avif"><img src="assets/blink/stl_finishes-1200.avif" srcset="assets/blink/stl_finishes-600.avif 600w, assets/blink/stl_finishes-1200.avif 1200w" sizes="(max-width:900px) calc(100vw - 40px), 600px" width="1200" height="569" alt="The same wheel in glass, resin, blue anodised aluminium, metal, rubber and clay" loading="lazy"></a>
+    <a class="shot" href="assets/blink/obj_colours.avif"><img src="assets/blink/obj_colours-1200.avif" srcset="assets/blink/obj_colours-600.avif 600w, assets/blink/obj_colours-1200.avif 1200w" sizes="(max-width:900px) calc(100vw - 40px), 600px" width="1200" height="380" alt="Three OBJ models in their own colours, ray traced on a light floor: a globe wrapped in a picture of land and sea, a toy house with a red roof, cream walls and blue windows, and a scan with a rainbow of colours on its points" loading="lazy"></a>
   </div>
 </div></section>
 
