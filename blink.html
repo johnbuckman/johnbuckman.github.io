@@ -100,6 +100,7 @@ b,strong{color:var(--ink)}
 .shot{display:block;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;overflow:hidden;cursor:zoom-in;transition:transform .15s,box-shadow .15s}
 .shot:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(40,30,10,.08),0 14px 32px rgba(40,30,10,.12)}
 .shot img{width:100%}
+#render code{white-space:nowrap}
 .shot + .shot{margin-top:18px}
 
 .split{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center}
@@ -187,7 +188,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
     <img class="hero-icon" src="assets/blink/appicon.png" alt="The Blink app icon">
     <h1>Blink</h1>
     <p class="lead">A file viewer that's open before you've finished double-clicking.</p>
-    <p class="sub">Pictures, PDFs, spreadsheets, Word documents, email, GPS routes, video, audio, text and Markdown, each in its own window. Zoom in, zoom out, fit to the window. That's all it does, so it starts in about half the time Preview takes.</p>
+    <p class="sub">Pictures, PDFs, spreadsheets, Word documents, email, GPS routes, 3D models, video, audio, text and Markdown, each in its own window. Zoom in, zoom out, fit to the window. That's all it does, so it starts in about half the time Preview takes.</p>
     <p class="sub"><b style="color:#fff">Built for showing an AI what you mean.</b> Crop a picture or a paused video frame, point at things with labelled arrows and boxes, and save. Blink writes a plain-words note into the saved image&rsquo;s metadata (its EXIF, IPTC and PNG description fields), telling the AI what you marked, where each mark points and exactly which file (and which video frame) it came from.</p>
     <div class="btns">
       <a class="btn" href="https://github.com/johnbuckman/blink/releases/latest"> Download for Mac</a>
@@ -235,6 +236,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
     <div class="card"><h3>Tables <small>csv xlsx</small></h3><p>A grid with row numbers. Excel files show their values and one tab per sheet.</p></div>
     <div class="card"><h3>Email <small>eml</small></h3><p>The message, its pictures and its attachments. Images from the internet stay blocked until you ask for them.</p></div>
     <div class="card"><h3>GPS routes <small>gpx</small></h3><p>The route on OpenStreetMap or a topographic map, with distance, climb and time.</p></div>
+    <div class="card"><h3>3D models <small>stl</small></h3><p>Turn, zoom and fit the model, with its size in millimetres. Four looks, up to a ray-traced Photo look, in nine finishes from clay to glass.</p></div>
     <div class="card"><h3>Markdown <small>md</small></h3><p>The text and the formatted page side by side. Both update when the file is saved.</p></div>
     <div class="card"><h3>Video and audio <small>mp4 mov m4a mp3 wav flac ogg</small></h3><p>Apple's standard player controls; Space plays and pauses. Anything a minute or longer reopens where you left off.</p></div>
     <div class="card"><h3>Word <small>docx doc rtf</small></h3><p>The document on a white page, with its fonts, styles, tables and pictures.</p></div>
@@ -343,6 +345,45 @@ table.speed td.b{color:var(--ink);font-weight:650}
   </div>
 </div></section>
 
+<section class="alt" id="stl"><div class="wrap split">
+  <div class="txt">
+    <p class="kicker">3D models</p>
+    <h2>Turn a part over before you print it</h2>
+    <p>An STL file opens in three-quarter view, standing on a floor, Z up as in slicers and CAD. Drag to turn it, scroll or pinch to zoom, <kbd>⌘0</kbd> to go back. Its width, depth and height show in the corner. Binary and ASCII STL both open.</p>
+    <ul class="ticks">
+      <li><b>Fast</b>, <b>Shaded</b> and <b>Studio</b> are drawn with SceneKit. <b>Photo</b> is ray traced on the GPU with Metal: soft shadows, light bouncing between surfaces, reflections. It sharpens over a second or two each time the model stops moving.</li>
+      <li><b>Finishes:</b> grey, clay, white plastic, rubber, metal, anodised in any colour, glass, resin, or any colour. In Photo, glass refracts and resin lets light through, like an SLA print.</li>
+      <li><b>Lighting</b> comes from photographed places: a small studio, a loft with large windows, an overcast sky and a low sunset (Poly Haven panoramas, CC0).</li>
+      <li><b>Options:</b> front, back, left, right, top and three-quarter views; flat orthographic projection; a section cut across X, Y or Z, with the cut faces in red; edge lines; a glossy floor; depth of field. Dark or light backdrop.</li>
+    </ul>
+    <p>The choices are remembered for the next model.</p>
+  </div>
+  <div>
+    <a class="shot" href="assets/blink/stl_window.avif"><img src="assets/blink/stl_window-1200.avif" srcset="assets/blink/stl_window-600.avif 600w, assets/blink/stl_window-1200.avif 1200w" sizes="(max-width:900px) calc(100vw - 40px), 600px" width="1200" height="933" alt="An STL model of a spoked wheel in clay, ray traced, on a dark floor, with the finish, backdrop, options and look controls at the bottom right" loading="lazy"></a>
+    <a class="shot" href="assets/blink/stl_finishes.avif"><img src="assets/blink/stl_finishes-1200.avif" srcset="assets/blink/stl_finishes-600.avif 600w, assets/blink/stl_finishes-1200.avif 1200w" sizes="(max-width:900px) calc(100vw - 40px), 600px" width="1200" height="569" alt="The same wheel in glass, resin, blue anodised aluminium, metal, rubber and clay" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section id="render"><div class="wrap split rev">
+  <div class="txt">
+    <p class="kicker">From the command line</p>
+    <h2>Pictures of any file, for scripts and AIs</h2>
+    <p><code>blink render</code> turns anything Blink can show into a picture, using the same viewers as its windows: a PDF page, a video frame, a waveform, a GPX map, an email, a spreadsheet, an STL model. It runs as its own short-lived process and never opens a window or takes focus.</p>
+    <ul class="ticks">
+      <li><code>--views</code> lays out front, top and right orthographic views and a three-quarter view on one sheet, each with dimension lines, under the overall size.</li>
+      <li><code>--dimensions</code> draws width, depth and height on a single view.</li>
+      <li><code>--transparent</code> leaves only the model and its soft shadow, on transparency (PNG, TIFF, HEIC or AVIF).</li>
+      <li><code>--spin</code> makes a turntable video, the model turning once: MP4, MOV or GIF.</li>
+      <li>Every window option has a flag: <code>--look</code>, <code>--material</code>, <code>--lighting</code>, <code>--view</code>, <code>--ortho</code>, <code>--section</code>, <code>--floor glossy</code>, <code>--dof</code>, <code>--samples</code>.</li>
+    </ul>
+    <p>A 1200-pixel Photo still takes about 3.5 s at the default 384 samples per pixel, including about 1 s to start. A denoiser smooths out the grain left at low sample counts, so <code>--samples 24</code> gives a clean preview in about 1.5 s.</p>
+  </div>
+  <div>
+    <a class="shot" href="assets/blink/stl_views.avif"><img src="assets/blink/stl_views-1200.avif" srcset="assets/blink/stl_views-600.avif 600w, assets/blink/stl_views-1200.avif 1200w" sizes="(max-width:900px) calc(100vw - 40px), 600px" width="1200" height="900" alt="A sheet with front, top, right and three-quarter views of the wheel, each with dimension lines, titled 58 × 58 × 8.4 mm" loading="lazy"></a>
+    <a class="shot" href="assets/blink/stl_options.avif"><img src="assets/blink/stl_options-1200.avif" srcset="assets/blink/stl_options-600.avif 600w, assets/blink/stl_options-1200.avif 1200w" sizes="(max-width:900px) calc(100vw - 40px), 600px" width="1200" height="853" alt="Four renders: a section cut with red cut faces, sunset lighting, a red wheel on a glossy floor with depth of field, and a view with dimension lines" loading="lazy"></a>
+  </div>
+</div></section>
+
 <section class="alt"><div class="wrap split">
   <div class="txt">
     <p class="kicker">Speed</p>
@@ -395,7 +436,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
   <div>
     <p class="kicker">Good to know</p>
     <h2>What it doesn't do</h2>
-    <p>Apart from cropping and marking up pictures, Blink only shows files. It doesn't retouch, rotate, export or print. Instead, every window has an <b>Edit in …</b> button (<kbd>⌘E</kbd>) that hands the file to the app you edit it in: Photoshop for pictures, Final Cut Pro for video, Audition for sound, Excel for spreadsheets, Word for documents, Illustrator for PDF, MapOut for GPS routes, MacDown for Markdown and Sublime Text for text and email. If that app isn't installed, the button doesn't appear. The choices are one table in <code>Editor.swift</code>, so they're easy to change.</p>
+    <p>Apart from cropping and marking up pictures, Blink only shows files. It doesn't retouch, rotate or print, and apart from <code>blink render</code> it doesn't export. Instead, every window has an <b>Edit in …</b> button (<kbd>⌘E</kbd>) that hands the file to the app you edit it in: Photoshop for pictures, Final Cut Pro for video, Audition for sound, Excel for spreadsheets, Word for documents, Illustrator for PDF, MapOut for GPS routes, MacDown for Markdown and Sublime Text for text and email. If that app isn't installed, the button doesn't appear. The choices are one table in <code>Editor.swift</code>, so they're easy to change.</p>
     <p>Excel files show cell values, not colours, charts or formatting. PowerPoint, Numbers, Pages and Keynote files open in Apple's Quick Look view. To make Blink the default for a kind of file, use Finder's <b>Get Info ▸ Open with ▸ Change All</b>.</p>
     <div class="pills"><span>One window per file</span><span>Menu-bar icon</span><span>Opens at login</span><span>Offline except maps and images you ask for</span></div>
   </div>
@@ -404,7 +445,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
 <footer><div class="wrap cols">
   <div>
     <h4>Blink</h4>
-    <p>A native macOS file viewer, written in Swift with AppKit, by John Buckman. Markdown is rendered with cmark-gfm. Map data © OpenStreetMap contributors; topographic style © OpenTopoMap (CC-BY-SA).</p>
+    <p>A native macOS file viewer, written in Swift with AppKit, by John Buckman. Markdown is rendered with cmark-gfm. Map data © OpenStreetMap contributors; topographic style © OpenTopoMap (CC-BY-SA). 3D lighting panoramas from Poly Haven (CC0).</p>
     <p>Open source under the GNU GPL v3.0. Screenshots use made-up demo files.</p>
   </div>
   <div>
