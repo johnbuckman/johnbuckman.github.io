@@ -236,7 +236,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
     <div class="card"><h3>Tables <small>csv xlsx</small></h3><p>A grid with row numbers. Excel files show their values and one tab per sheet.</p></div>
     <div class="card"><h3>Email <small>eml</small></h3><p>The message, its pictures and its attachments. Images from the internet stay blocked until you ask for them.</p></div>
     <div class="card"><h3>GPS routes <small>gpx</small></h3><p>The route on OpenStreetMap or a topographic map, with distance, climb and time.</p></div>
-    <div class="card"><h3>3D models <small>stl</small></h3><p>Turn, zoom and fit the model, with its size in millimetres. Four looks, up to a ray-traced Photo look, in nine finishes from clay to glass.</p></div>
+    <div class="card"><h3>3D models <small>stl 3mf step</small></h3><p>Turn, zoom and fit the model, with its size in millimetres. Four looks, up to a ray-traced Photo look, in nine finishes from clay to glass.</p></div>
     <div class="card"><h3>Markdown <small>md</small></h3><p>The text and the formatted page side by side. Both update when the file is saved.</p></div>
     <div class="card"><h3>Video and audio <small>mp4 mov m4a mp3 wav flac ogg</small></h3><p>Apple's standard player controls; Space plays and pauses. Anything a minute or longer reopens where you left off.</p></div>
     <div class="card"><h3>Word <small>docx doc rtf</small></h3><p>The document on a white page, with its fonts, styles, tables and pictures.</p></div>
@@ -349,7 +349,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
   <div class="txt">
     <p class="kicker">3D models</p>
     <h2>Turn a part over before you print it</h2>
-    <p>An STL file opens in three-quarter view, standing on a floor, Z up as in slicers and CAD. Drag to turn it, scroll or pinch to zoom, <kbd>⌘0</kbd> to go back. Its width, depth and height show in the corner. Binary and ASCII STL both open.</p>
+    <p>A model opens in three-quarter view, standing on a floor, Z up as in slicers and CAD. Drag to turn it, scroll or pinch to zoom, <kbd>⌘0</kbd> to go back. Its width, depth and height show in the corner. Binary and ASCII STL open, and 3MF from any slicer, including Bambu Studio and PrusaSlicer projects with several objects. STEP files open if <a href="https://www.freecad.org">FreeCAD</a> is installed: it turns the CAD surfaces into triangles in about a second, and the result is cached. STEP from Fusion 360 and SolidWorks, which use Y as up, is stood upright.</p>
     <ul class="ticks">
       <li><b>Fast</b>, <b>Shaded</b> and <b>Studio</b> are drawn with SceneKit. <b>Photo</b> is ray traced on the GPU with Metal: soft shadows, light bouncing between surfaces, reflections. It sharpens over a second or two each time the model stops moving.</li>
       <li><b>Finishes:</b> grey, clay, white plastic, rubber, metal, anodised in any colour, glass, resin, or any colour. In Photo, glass refracts and resin lets light through, like an SLA print.</li>
