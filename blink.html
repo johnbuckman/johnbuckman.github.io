@@ -349,7 +349,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
   <div class="txt">
     <p class="kicker">3D models</p>
     <h2>Turn a part over before you print it</h2>
-    <p>A model opens in three-quarter view, standing on a floor, Z up as in slicers and CAD. Drag to turn it, scroll or pinch to zoom, <kbd>⌘0</kbd> to go back. Its width, depth and height show in the corner. Binary and ASCII STL open, and 3MF from any slicer, including Bambu Studio and PrusaSlicer projects with several objects. STEP files open if <a href="https://www.freecad.org">FreeCAD</a> is installed: it turns the CAD surfaces into triangles in about a second, and the result is cached. STEP from Fusion 360 and SolidWorks, which use Y as up, is stood upright.</p>
+    <p>A model opens in three-quarter view, standing on a floor, Z up as in slicers and CAD. Drag to turn it, scroll or pinch to zoom, <kbd>⌘0</kbd> to go back. Its width, depth and height show in the corner. Binary and ASCII STL open, and 3MF from any slicer, including Bambu Studio and PrusaSlicer projects with several objects. STEP files are turned into triangles by a helper built from <a href="https://dev.opencascade.org">OpenCASCADE</a>, the CAD kernel FreeCAD uses, in one to three seconds for a typical part; the result is cached, so the next opening is instant. STEP from Fusion 360 and SolidWorks, which use Y as up, is stood upright.</p>
     <ul class="ticks">
       <li><b>Fast</b>, <b>Shaded</b> and <b>Studio</b> are drawn with SceneKit. <b>Photo</b> is ray traced on the GPU with Metal: soft shadows, light bouncing between surfaces, reflections. It sharpens over a second or two each time the model stops moving.</li>
       <li><b>Finishes:</b> grey, clay, white plastic, rubber, metal, anodised in any colour, glass, resin, or any colour. In Photo, glass refracts and resin lets light through, like an SLA print.</li>
@@ -445,7 +445,7 @@ table.speed td.b{color:var(--ink);font-weight:650}
 <footer><div class="wrap cols">
   <div>
     <h4>Blink</h4>
-    <p>A native macOS file viewer, written in Swift with AppKit, by John Buckman. Markdown is rendered with cmark-gfm. Map data © OpenStreetMap contributors; topographic style © OpenTopoMap (CC-BY-SA). 3D lighting panoramas from Poly Haven (CC0).</p>
+    <p>A native macOS file viewer, written in Swift with AppKit, by John Buckman. Markdown is rendered with cmark-gfm. Map data © OpenStreetMap contributors; topographic style © OpenTopoMap (CC-BY-SA). 3D lighting panoramas from Poly Haven (CC0). STEP files are read with Open CASCADE Technology (LGPL 2.1).</p>
     <p>Open source under the GNU GPL v3.0. Screenshots use made-up demo files.</p>
   </div>
   <div>
